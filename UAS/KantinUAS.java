@@ -1,8 +1,9 @@
-import java.util.Scanner;
 import java.util.Locale;
 
 public class KantinUAS {
 
+    // CHECKPOINT 1: F4, F2, F1
+    // F4: Banyaknya hari tutup sebuah stan
     static int hitungHariTutup(int[] baris) {
         int jumlah = 0;
         for (int nilai : baris) {
@@ -10,9 +11,10 @@ public class KantinUAS {
                 jumlah++;
             }
         }
-        return 0;
+        return jumlah;
     }
 
+    // F2: Total porsi seluruh stan pada satu hari
     static int totalHari(int[][] data, int hari) {
         int total = 0;
         for (int[] baris : data) {
@@ -20,10 +22,11 @@ public class KantinUAS {
                 total += baris[hari];
             }
         }
-        return 0;
+        return total;
     }
 
-    static double rataRataStan(int[][] data, int stan) {
+    // F1: Rata-rata penjualan satu stan pada hari buka
+    static double avgStan(int[][] data, int stan) {
         int total = 0;
         int hariBuka = 0;
         for (int penjualan : data[stan]) {
@@ -35,6 +38,8 @@ public class KantinUAS {
         return hariBuka == 0 ? 0 : (double) total / hariBuka;
     }
 
+    // CHECKPOINT 2: F3, F5, main
+    // F3: Indeks elemen terbesar sebuah array 1D, sesuai aturan seri pada narasi
     static int cariIndeksMaks(int[] a) {
         int indeksMaks = 0;
         for (int i = 1; i < a.length; i++) {
@@ -45,6 +50,7 @@ public class KantinUAS {
         return indeksMaks;
     }
 
+    // F5: Status dari Stan (Unggul, Aman, atau perlu Pembinaan)
     static String statusStan(double rata, int target, int hariTutup) {
         if (rata >= target && hariTutup <= 1) {
             return "UNGGUL";
@@ -55,6 +61,7 @@ public class KantinUAS {
         return "AMAN";
     }
 
+    // main: Memanggil fungsi dan mencetak keluaran
     public static void main(String[] args) {
         String[] namaStan = {
             "Soto", "Bakso", "Nasi Goreng", "Mie Ayam", "Gado-gado"
@@ -70,5 +77,9 @@ public class KantinUAS {
             {20, 22, 18, 25, -1, 21},
             {-1, 26, 24, 25, 27, -1}
         };
+
+        System.out.println("~~~ Rekap Per Stan ~~~");
+        System.out.println(namaStan + "       rata²=" + avgStan(penjualan, 0) );
+        
     }
 }
