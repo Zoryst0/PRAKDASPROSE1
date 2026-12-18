@@ -102,7 +102,7 @@ public class KantinUAS {
 
         int hariTertinggi = cariIndeksMaks(totalPerHari);
         System.out.println(
-            "Hari tertinggi: " + namaHari[hariTertinggi]
+            "Hari teramai: " + namaHari[hariTertinggi]
             + " (" + totalPerHari[hariTertinggi] + " porsi)"
         );
     }
