@@ -4,7 +4,7 @@ public class KantinUAS {
 
     // CHECKPOINT 1: F4, F2, F1
     // F4: Banyaknya hari tutup sebuah stan
-    static int hitungHariTutup(int[] baris) {
+    static int jumlahHtutup(int[] baris) {
         int jumlah = 0;
         for (int nilai : baris) {
             if (nilai == -1) {
@@ -15,7 +15,7 @@ public class KantinUAS {
     }
 
     // F2: Total porsi seluruh stan pada satu hari
-    static int totalHari(int[][] data, int hari) {
+    static int TotalH(int[][] data, int hari) {
         int total = 0;
         for (int[] baris : data) {
             if (baris[hari] != -1) {
@@ -53,15 +53,15 @@ public class KantinUAS {
     // F5: Status dari Stan (Unggul, Aman, atau perlu Pembinaan)
     static String statusStan(double rata, int target, int hariTutup) {
         if (rata >= target && hariTutup <= 1) {
-            return "UNGGUL";
+            return "Unggul";
         }
         if (rata < target * 0.75 || hariTutup > 2) {
-            return "PERLU PEMBINAAN";
+            return "Perlu Pembinaan";
         }
-        return "AMAN";
+        return "Aman";
     }
 
-    // main: Memanggil fungsi dan mencetak keluaran
+    // main: callback fungsi dan mencetak output
     public static void main(String[] args) {
         String[] namaStan = {
             "Soto", "Bakso", "Nasi Goreng", "Mie Ayam", "Gado-gado"
@@ -77,9 +77,33 @@ public class KantinUAS {
             {20, 22, 18, 25, -1, 21},
             {-1, 26, 24, 25, 27, -1}
         };
-
-        System.out.println("~~~ Rekap Per Stan ~~~");
-        System.out.println(namaStan + "       rata²=" + avgStan(penjualan, 0) );
         
+        System.out.println("~~~ Rekap Per Stan ~~~");
+        for (int i = 0; i < namaStan.length; i++) {
+            double rata = avgStan(penjualan, i);
+            int hariTutup = jumlahHtutup(penjualan[i]);
+            String status = statusStan(rata, target[i], hariTutup);
+            System.out.printf(
+                Locale.US,
+                "%s || rata=%.2f tutup=%d status=%s%n",
+                namaStan[i], rata, hariTutup, status
+            );
+        }
+
+        int[] totalPerHari = new int[namaHari.length];
+        for (int hari = 0; hari < namaHari.length; hari++) {
+            totalPerHari[hari] = TotalH(penjualan, hari);
+        }
+
+        System.out.println("\n=== TOTAL PER HARI ===");
+        for (int hari = 0; hari < namaHari.length; hari++) {
+            System.out.println(namaHari[hari] + " " + totalPerHari[hari]);
+        }
+
+        int hariTertinggi = cariIndeksMaks(totalPerHari);
+        System.out.println(
+            "Hari tertinggi: " + namaHari[hariTertinggi]
+            + " (" + totalPerHari[hariTertinggi] + " porsi)"
+        );
     }
 }
