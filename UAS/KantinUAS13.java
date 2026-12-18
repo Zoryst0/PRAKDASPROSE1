@@ -1,6 +1,6 @@
 import java.util.Locale;
 
-public class KantinUAS {
+public class KantinUAS13 {
 
     // CHECKPOINT 1: F4, F2, F1
     // F4: Banyaknya hari tutup sebuah stan
